@@ -1,0 +1,15 @@
+.buildkite/test-amd.yaml: OK
+.buildkite/test_areas/distributed.yaml: OK
+CMakeLists.txt: OK
+csrc/attention/dcp_utils/dcp_nixl_a2a.cu: OK
+docs/design/nixl_dcp.md: OK
+docs/getting_started/installation/gpu.cuda.inc.md: OK
+docs/serving/context_parallel_deployment.md: OK
+tests/distributed/test_dcp_a2a.py: OK
+tests/distributed/test_dcp_direct_a2a_lse_reduce.py: OK
+vllm/envs.py: OK
+vllm/model_executor/layers/attention/mla_attention.py: OK
+vllm/models/kimi_k3/nvidia/mla.py: OK
+vllm/v1/attention/ops/dcp.py: OK
+vllm/v1/attention/ops/nixl_dcp.py: OK
+cmake/external_projects/nixl_dcp.cmake: OK

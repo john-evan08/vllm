@@ -1,0 +1,116 @@
+{
+  "study": "deepseek-v3-h100-projection-20261119",
+  "model_repository": "deepseek-ai/DeepSeek-V3",
+  "model_revision": "e815299b0bcbac849fa540c768ef21845365c9eb",
+  "served_model": "deepseek-v3",
+  "source_commit": "f0311094893c3bdee51d3bb74b3d23459a78c0db",
+  "nodes": 2,
+  "gpus_per_node": 8,
+  "concurrencies": [
+    16,
+    64
+  ],
+  "warmup_output_tokens": 32,
+  "seed": 42,
+  "sampling_seed": 0,
+  "passes": [
+    [
+      "nccl",
+      1
+    ],
+    [
+      "before",
+      1
+    ],
+    [
+      "after",
+      1
+    ],
+    [
+      "after",
+      2
+    ],
+    [
+      "before",
+      2
+    ],
+    [
+      "nccl",
+      2
+    ]
+  ],
+  "server_args": [
+    "--dtype",
+    "bfloat16",
+    "--quantization",
+    "fp8",
+    "--kv-cache-dtype",
+    "bfloat16",
+    "--tensor-parallel-size",
+    "16",
+    "--decode-context-parallel-size",
+    "16",
+    "--data-parallel-size",
+    "1",
+    "--pipeline-parallel-size",
+    "1",
+    "--prefill-context-parallel-size",
+    "1",
+    "--enable-expert-parallel",
+    "--dcp-comm-backend",
+    "a2a",
+    "--no-dcp-q-replicate",
+    "--dcp-kv-cache-interleave-size",
+    "1",
+    "--block-size",
+    "64",
+    "--distributed-executor-backend",
+    "mp",
+    "--nnodes",
+    "2",
+    "--attention-backend",
+    "FLASHMLA",
+    "--moe-backend",
+    "deep_gemm",
+    "--all2all-backend",
+    "allgather_reducescatter",
+    "--max-model-len",
+    "131072",
+    "--max-num-batched-tokens",
+    "16384",
+    "--max-num-seqs",
+    "64",
+    "--enable-chunked-prefill",
+    "--async-scheduling",
+    "--enable-prefix-caching",
+    "--kv-cache-memory-bytes",
+    "17179869184",
+    "--disable-custom-all-reduce",
+    "--seed",
+    "0",
+    "--kernel-config",
+    "{\"enable_flashinfer_autotune\":false}",
+    "--compilation-config",
+    "{\"cudagraph_mode\":\"PIECEWISE\",\"cudagraph_capture_sizes\":[1,2,4,8,16,32,64]}"
+  ],
+  "environment": {
+    "VLLM_USE_DIRECT_DCP_A2A": "0",
+    "VLLM_USE_DIRECT_DCP_Q_GATHER": "0",
+    "VLLM_USE_DIRECT_DCP_KV_GATHER": "0",
+    "VLLM_ALLREDUCE_USE_SYMM_MEM": "0",
+    "NCCL_NET": "IB",
+    "NCCL_DEBUG": "INFO",
+    "UCX_LOG_LEVEL": "info"
+  },
+  "workload": {
+    "format": "mooncake_trace",
+    "block_size": 512,
+    "sampling": "sequential",
+    "max_context": 131072,
+    "requests": 3250,
+    "trace_sha256": "c2bd95662c6d9b24f13087e807d5383a8efbeae9eed201eddfa735dbc090df88",
+    "upstream_commit": "66a95d5aa3b5d238fd94b6f8243c4e479cb7242c",
+    "filter": "input_length + output_length <= 131072; preserve order and hashes; no truncation"
+  },
+  "scope": "Experimental fixed projection policies; unchanged full request lengths; subset determined once after pilot; independent initialization per timed arm."
+}

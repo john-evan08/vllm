@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "requests": 1024,
+  "pilot": false,
+  "counter_deltas": {
+    "prefix_cache_queries_total": 45854932.0,
+    "prefix_cache_hits_total": 37781504.0,
+    "num_preemptions_total": 0.0
+  },
+  "server_log_end_offsets": {
+    "server-rank0.log": 2577231,
+    "server-rank1.log": 317187
+  }
+}

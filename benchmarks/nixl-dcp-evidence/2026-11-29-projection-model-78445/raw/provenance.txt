@@ -1,0 +1,14 @@
+job=78445
+stage=benchmark
+nodes=dgx-gaia-[35,44]
+image=/mnt/lustre/jkarcenty/dcp_nixl/images/review-20261119-qualify-77036/runtime.sqsh
+image_sha256=3877af650ab46630c7dcfbe2ba7b2e7d619501012f2d25768ffa05a2b7f02b7e
+source_commit=f0311094893c3bdee51d3bb74b3d23459a78c0db
+source_sha256=5e8ee1c60352c705172db7a7050262557d05aa6c8452c7b3b694d3fe68c576f7
+harness_sha256=6f50aaf1661c867b1376f24b57cd7879bf592da81878d044faa5930d6a7636c2
+data=/mnt/lustre/jkarcenty/dcp_nixl/datasets/deepseek-v3-projection-replay-77219
+qualification=/mnt/lustre/jkarcenty/dcp_nixl/run_artifacts/nixl-projection-model-qualify-78401/shared
+output=/mnt/lustre/jkarcenty/dcp_nixl/run_artifacts/nixl-projection-model-benchmark-78445
+reuse_staged_model_job=78401
+repository_extras_manifest_sha256=5b64bcf790828670e31f2274e06ea53cab95ff3e14b0316ea2007c20e9ac4def
+overlay_sha256=3ffe54b4d44762ba1e5f339f2afbfade0d76f0feb12c31814cd0d42ab85d675a

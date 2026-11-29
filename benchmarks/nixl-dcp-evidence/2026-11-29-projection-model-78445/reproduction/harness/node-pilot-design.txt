@@ -1,0 +1,18 @@
+Node-pair qualification,2026-11-24; standalone new generation.
+User accepted replacing zero-software-throttling admission with representative model stability.
+Candidate35/44; unchanged pinned runtime77036,overlay3ffe54b4,model e815299b.
+Source harness-3 SHA629dc6fcdee4df62d9d026753ef9a112b61267800b066cf8c4302256847b32d7.
+Changes: skip synthetic compute admission; require8H100 GPUs; report software thermal0x20,
+reject hardware slowdown0xC8; retain full model same-order numerical qualification,
+original C16/C64 pilot128complete requests for NCCL,before,after; append fresh NCCL
+repeat2 with reversed concurrency order. Same full trace, no shortened requests.
+All existing source/model/workspace/data/token/logprob gates remain unchanged.
+The last NCCL baseline uses the same policy but fresh server/caches and matching warmup.
+Pair acceptance (decided before submission): completed same-order qualification;
+all8 pilot cells complete128requests with original exact token audits/no serving errors;
+no hardware slowdown flags and at least20active samples on each GPU;
+NCCL repeat2 vs repeat1 throughput and median TPOT within5% at both C16 and C64.
+A stability failure is inconclusive suitability, not proof of broken hardware.
+Report all software-throttling samples and clocks; inspect driver/Xid/ECC evidence.
+No automatic full benchmark. No retrospective acceptance of old rejected allocations.
+These are node suitability pilots, not final backend performance comparisons.
